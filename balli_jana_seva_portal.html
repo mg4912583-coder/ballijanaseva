@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALLI JANA SEVA | ಬಳ್ಳಿ ಜನಸೇವಾ - Digital Print & Citizen Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .brand-gradient { background: linear-gradient(135deg, #0284c7 0%, #059669 100%); }
+    .brand-gradient-hover:hover { background: linear-gradient(135deg, #0369a1 0%, #047857 100%); }
+    .dark-mode { background-color: #0f172a; color: #f8fafc; }
+    .dark-mode .card-surface { background-color: #1e293b; border-color: #334155; color: #f8fafc; }
+    .dark-mode .input-field { background-color: #0f172a; border-color: #334155; color: #f8fafc; }
+    .dark-mode .table-head { background-color: #1e293b; color: #94a3b8; }
+    .dark-mode .table-row:hover { background-color: #334155/50; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-20 right-5 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-2xl text-white text-sm font-bold transition-all"></div>
+
+  <!-- FLOATING WHATSAPP SUPPORT -->
+  <a href="https://wa.me/917975018775?text=Hello%20BALLI%20JANA%20SEVA%2C%20I%20need%20help%20with%20a%20digital%20service." target="_blank" rel="noopener"
+     title="WhatsApp Support: 7975018775"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </a>
+
+  <!-- TOP HEADER BAR -->
+  <header class="card-surface bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl brand-gradient flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/></svg>
+        </div>
+        <div>
+          <div class="font-black text-base sm:text-lg tracking-tight leading-none text-sky-600">BALLI JANA SEVA <span class="text-emerald-600 text-xs sm:text-sm font-bold">| ಬಳ್ಳಿ ಜನಸೇವಾ</span></div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Mekerahalli, Sira Taluk • Fast eKYC & Digital Print Portal</div>
+        </div>
+      </div>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switch -->
+        <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span id="lang-label">ಕನ್ನಡ</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button type="button" onclick="toggleDarkMode()" title="Toggle Light/Dark Theme" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-indigo-600 hover:bg-slate-100 transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <!-- Direct Admin Portal Button -->
+        <button type="button" onclick="openAdminShortcut()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 text-xs font-bold shadow flex items-center gap-1">
+          <span>👑</span><span class="hidden sm:inline">Admin Portal</span>
+        </button>
+
+        <!-- Logged Out Nav Buttons -->
+        <div id="header-guest-actions" class="flex items-center gap-2">
+          <button type="button" onclick="switchAuthTab('login')" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-sky-600 px-2">Sign In</button>
+          <button type="button" onclick="switchAuthTab('register')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow">Register</button>
+        </div>
+
+        <!-- Logged In User / Admin Actions -->
+        <div id="header-user-actions" class="hidden items-center gap-2">
+          <div id="header-wallet-pill" onclick="openWalletModal()" class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
+            Wallet: ₹<span id="hdr-wallet-amt">0.00</span>
+          </div>
+          <button type="button" onclick="logoutPortal()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PORTAL ACCESS SCREEN (LOGIN / REGISTER / ADMIN)                    -->
+  <!-- ===================================================================== -->
+  <main id="auth-screen" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="card-surface bg-white border border-slate-200/90 rounded-3xl shadow-xl max-w-md w-full p-7 sm:p-9 animate-fade">
+      <!-- Center Lock Badge -->
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg mb-5">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 5a3 3 0 116 0v3H9V7z"/></svg>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mb-5 text-xs font-bold">
+        <button type="button" id="tab-btn-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-sky-700 shadow">Sign In</button>
+        <button type="button" id="tab-btn-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600">Register</button>
+        <button type="button" id="tab-btn-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600">👑 Admin</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="form-login" onsubmit="handlePortalSignIn(event)" class="space-y-4">
+        <div class="text-center mb-2">
+          <h1 class="text-2xl font-extrabold tracking-tight">Portal Access</h1>
+          <p class="text-xs text-slate-500 mt-1">Sign in with your registered Mobile Number or Email</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Registered Phone / Email</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-3 text-slate-400">👤</span>
+            <input type="text" id="login-id" required placeholder="Enter 10-digit mobile or admin" class="input-field w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Password / Admin PIN</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-3 text-slate-400">🔑</span>
+            <input type="password" id="login-pass" required placeholder="Enter password (Admin PIN: 2022)" class="input-field w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <button type="button" onclick="togglePassVis('login-pass')" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl brand-gradient brand-gradient-hover text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>↪ Sign In to Portal</span>
+        </button>
+
+        <p class="text-center text-xs text-slate-500 pt-2">
+          Don't have an account? <button type="button" onclick="switchAuthTab('register')" class="text-sky-600 font-bold underline">Create Account</button>
+        </p>
+      </form>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="form-register" onsubmit="handlePortalRegister(event)" class="hidden space-y-3.5">
+        <div class="text-center mb-2">
+          <h1 class="text-2xl font-extrabold tracking-tight">Create Account</h1>
+          <p class="text-xs text-slate-500 mt-1">Register for BALLI JANA SEVA Digital Services (₹0 Initial Wallet)</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="reg-name" required placeholder="Enter Full Name" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">10-Digit Mobile *</label>
+            <input type="tel" id="reg-mobile" required pattern="[0-9]{10}" placeholder="9876543210" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email ID *</label>
+            <input type="email" id="reg-email" required placeholder="name@email.com" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Village / Taluk</label>
+          <input type="text" id="reg-village" value="Mekerahalli, Sira Taluk" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Create Strong Password (Min 6 chars) *</label>
+          <input type="password" id="reg-pass" required minlength="6" placeholder="Minimum 6 characters" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl brand-gradient text-white font-bold text-sm shadow-lg">
+          Create Citizen Account →
+        </button>
+      </form>
+
+      <!-- ADMIN PIN QUICK LOGIN -->
+      <form id="form-admin-login" onsubmit="handleAdminPinLogin(event)" class="hidden space-y-4">
+        <div class="text-center mb-2">
+          <h1 class="text-2xl font-extrabold tracking-tight">Admin Portal Access</h1>
+          <p class="text-xs text-slate-500 mt-1">Manage Services, Retail Prices, Aadhaar & Smart Card Templates</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Operator Security PIN</label>
+          <input type="password" id="admin-pin-box" required placeholder="Enter PIN (2022)" class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 text-center text-lg font-extrabold tracking-widest" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm shadow-lg">
+          Unlock Services & Pricing Engine →
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PORTAL WORKSPACE (CITIZEN DASHBOARD OR ADMIN ENGINE)               -->
+  <!-- ===================================================================== -->
+  <section id="portal-workspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 animate-fade">
+    <!-- Compliance & Notice Strip -->
+    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-xs flex flex-wrap items-center justify-between gap-2">
+      <span>🛡️ <b>BALLI JANA SEVA Authorized Portal:</b> Uses official print templates & demo verification workflows until live API credentials are linked.</span>
+      <span id="role-indicator" class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-bold uppercase text-[10px]">CITIZEN MODE</span>
+    </div>
+
+    <!-- Dynamic Content Injected by JS -->
+    <div id="workspace-body"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL A: ADD / EDIT SERVICE MODAL (ADMIN)                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-service-editor" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="card-surface bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 id="srv-modal-title" class="text-lg font-extrabold">Add New Service</h3>
+        <button type="button" onclick="closeModal('modal-service-editor')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <form onsubmit="saveServiceForm(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-srv-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Service Name (English) *</label>
+            <input type="text" id="edit-srv-name" required placeholder="e.g. Aadhaar PVC Print" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ಸೇವೆಯ ಹೆಸರು (Kannada)</label>
+            <input type="text" id="edit-srv-nameKn" placeholder="ಉದಾ: ಆಧಾರ್ PVC ಕಾರ್ಡ್" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Category *</label>
+            <select id="edit-srv-cat" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm">
+              <option value="Special Card Prints">Special Card Prints</option>
+              <option value="Aadhaar Services">Aadhaar Services</option>
+              <option value="PAN & Aadhaar">PAN & Aadhaar</option>
+              <option value="Vehicle & RC">Vehicle & RC</option>
+              <option value="Bank & UPI">Bank & UPI</option>
+              <option value="Nadakacheri & Revenue">Nadakacheri & Revenue</option>
+              <option value="Voter & Ration Card">Voter & Ration Card</option>
+              <option value="Business & Welfare">Business & Welfare</option>
+              <option value="Printing & Photo Studio">Printing & Photo Studio</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Endpoint / Code *</label>
+            <input type="text" id="edit-srv-endpoint" required placeholder="/ServiceEndpoint" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Retail Price (₹) *</label>
+            <input type="number" step="0.01" min="0" id="edit-srv-price" required placeholder="25.00" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Maintenance Note (Optional)</label>
+            <input type="text" id="edit-srv-note" placeholder="e.g. Instant PDF generation active" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="edit-srv-active" checked class="w-4 h-4 accent-emerald-600" />
+          <label for="edit-srv-active" class="text-xs font-bold">Service Active (Visible & Enabled for Citizens)</label>
+        </div>
+        <div class="flex gap-2 pt-3">
+          <button type="button" onclick="closeModal('modal-service-editor')" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl brand-gradient text-white font-bold text-sm shadow">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL B: SERVICE-SPECIFIC DYNAMIC APPLICATION FORM (CITIZEN)          -->
+  <!-- ===================================================================== -->
+  <div id="modal-user-apply" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="card-surface bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <span id="u-apply-cat" class="text-[11px] font-bold uppercase text-sky-600">Category</span>
+          <h3 id="u-apply-title" class="text-lg font-extrabold">Service Name</h3>
+          <p id="u-apply-subtitle" class="text-xs text-slate-500">Fill required details below</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-user-apply')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <form onsubmit="submitUserServiceForm(event)" class="space-y-4">
+        <!-- Common Applicant Contact Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800">
+          <div>
+            <label class="block text-xs font-bold mb-1">Applicant Full Name *</label>
+            <input type="text" id="u-apply-applicant" required class="w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Contact Mobile Number *</label>
+            <input type="tel" id="u-apply-mobile" required pattern="[0-9]{10}" class="w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-semibold" />
+          </div>
+        </div>
+
+        <!-- SERVICE-SPECIFIC DYNAMIC FIELDS CONTAINER -->
+        <div id="u-dynamic-form-fields" class="space-y-3.5 p-4 rounded-2xl border-2 border-sky-100 bg-sky-50/40 text-slate-800"></div>
+
+        <!-- Required Documents Checklist & Upload -->
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-slate-800 space-y-2">
+          <div class="text-xs font-extrabold text-amber-800">📎 Required Document Upload (<span id="u-doc-hint">Aadhaar / Supporting Copy</span>):</div>
+          <input type="file" id="u-apply-file" accept=".pdf,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-600 file:text-white file:font-bold" />
+        </div>
+
+        <!-- Auto Service Instant Delivery Toggle -->
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900">
+          <div>
+            <div class="font-extrabold">⚡ Auto-Service Mode (Instant Template / Slip)</div>
+            <div class="text-[11px] text-emerald-700">Automatically generates printable receipt & verification slip on submit</div>
+          </div>
+          <input type="checkbox" id="u-auto-process" checked class="w-4 h-4 accent-emerald-600" />
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 text-white flex justify-between items-center text-xs">
+          <span>Wallet Balance: <b id="u-apply-wallet" class="text-emerald-400">₹0.00</b></span>
+          <span class="font-extrabold text-amber-400 text-sm">Service Fee: ₹<span id="u-apply-price">0.00</span></span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl brand-gradient text-white font-bold text-sm shadow-lg">
+          Confirm & Auto-Generate Service →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL C: ADD MONEY TO WALLET (AUTO-AMOUNT QR 7975018775)              -->
+  <!-- ===================================================================== -->
+  <div id="modal-wallet" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="card-surface bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold">Add Money to Wallet</h3>
+        <button type="button" onclick="closeModal('modal-wallet')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <form onsubmit="submitWalletRequest(event)" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-center space-y-2.5 text-slate-900">
+          <div class="flex items-center justify-between text-xs font-bold text-indigo-800">
+            <span>PhonePe / UPI: 7975018775</span>
+            <button type="button" onclick="copyUpiNumber()" class="px-2.5 py-1 rounded bg-white border border-indigo-200 text-indigo-700">Copy</button>
+          </div>
+          <div class="text-xs font-extrabold text-emerald-700">Scan & Pay ₹<span id="qr-amt-label">100.00</span></div>
+          <img id="dynamic-upi-qr" src="" alt="UPI QR" class="w-40 h-40 mx-auto rounded-xl border bg-white p-1.5" />
+          <a id="upi-direct-link" href="#" class="block w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow">Pay via PhonePe / GPay App ↗</a>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Enter Amount (₹) *</label>
+          <input type="number" id="w-amount" value="100" min="1" oninput="updateAutoQr()" required class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold" />
+          <div class="flex gap-2 mt-2">
+            <button type="button" onclick="setWalletPreset(50)" class="flex-1 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">+₹50</button>
+            <button type="button" onclick="setWalletPreset(100)" class="flex-1 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">+₹100</button>
+            <button type="button" onclick="setWalletPreset(200)" class="flex-1 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">+₹200</button>
+            <button type="button" onclick="setWalletPreset(500)" class="flex-1 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">+₹500</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">12-Digit UTR / Transaction Ref No. *</label>
+          <input type="text" id="w-utr" required placeholder="Enter 12-digit UTR number" class="input-field w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow">Submit Payment Verification</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // DEFAULT SERVICES CATALOG (AADHAAR + 34 SERVICES)
+    // =====================================================================
+    const DEFAULT_SERVICES = [
+      // TOP SPECIAL CARD PRINTS
+      { id: "sp-pan", isSpecial: true, icon: "🪪", name: "e-PAN Card PDF (NSDL/UTI Template)", nameKn: "ಇ-ಪ್ಯಾನ್ ಕಾರ್ಡ್ PDF ಪ್ರಿಂಟ್", desc: "Superimpose photo, signature & details onto official e-PAN card template.", category: "Special Card Prints", code: "pan_card_print", endpoint: "/PanDetails", price: 25.00, note: "", active: true },
+      { id: "sp-rc", isSpecial: true, icon: "🚗", name: "Karnataka RC Smart Card PDF", nameKn: "ಕರ್ನಾಟಕ RC ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್ PDF", desc: "Full RTO vehicle specs rendered onto authentic Karnataka RC card background.", category: "Special Card Prints", code: "rc_karnataka_pdf", endpoint: "/RcDetails", price: 30.00, note: "", active: true },
+      { id: "sp-dl", isSpecial: true, icon: "🪪", name: "Driving License Smart Card PDF", nameKn: "ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್ ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್ PDF", desc: "Parivahan DL card with photo, signature, blood group & QR code.", category: "Special Card Prints", code: "dl_advance_pdf", endpoint: "/DrivingLicenceAdvanceDetails", price: 30.00, note: "", active: true },
+
+      // AADHAAR SERVICES
+      { id: "aad-1", isSpecial: false, icon: "🆔", name: "Aadhaar PVC Smart Card Print", nameKn: "ಆಧಾರ್ PVC ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್ ಪ್ರಿಂಟ್", desc: "High-quality waterproof PVC Aadhaar card printing & lamination.", category: "Aadhaar Services", code: "aadhaar_pvc", endpoint: "/AadhaarPvcPrint", price: 50.00, note: "", active: true },
+      { id: "aad-2", isSpecial: false, icon: "🏠", name: "Aadhaar Address Update (Online)", nameKn: "ಆಧಾರ್ ವಿಳಾಸ ತಿದ್ದುಪಡಿ", desc: "Update address in Aadhaar using valid POA document.", category: "Aadhaar Services", code: "aadhaar_address", endpoint: "/AadhaarAddressUpdate", price: 60.00, note: "", active: true },
+      { id: "aad-3", isSpecial: false, icon: "📄", name: "e-Aadhaar PDF Download & Print", nameKn: "ಇ-ಆಧಾರ್ PDF ಡೌನ್‌ಲೋಡ್", desc: "Download masked or regular e-Aadhaar PDF with color printout.", category: "Aadhaar Services", code: "eaadhaar_pdf", endpoint: "/EAadhaarDownload", price: 20.00, note: "", active: true },
+      { id: "aad-4", isSpecial: false, icon: "🏦", name: "Aadhaar Bank NPCI DBT Status", nameKn: "ಆಧಾರ್ ಬ್ಯಾಂಕ್ NPCI ಸ್ಟೇಟಸ್", desc: "Check Gruhalakshmi / PM-Kisan Aadhaar bank seeding status.", category: "Aadhaar Services", code: "aadhaar_npci", endpoint: "/AadhaarNpciStatus", price: 15.00, note: "", active: true },
+      { id: "aad-5", isSpecial: false, icon: "📱", name: "Aadhaar Mobile Number Link Slot", nameKn: "ಆಧಾರ್ ಮೊಬೈಲ್ ನಂಬರ್ ಲಿಂಕ್", desc: "Book UIDAI Seva Kendra appointment for mobile & biometric update.", category: "Aadhaar Services", code: "aadhaar_mobile", endpoint: "/AadhaarMobileSlot", price: 50.00, note: "", active: true },
+      { id: "aad-6", isSpecial: false, icon: "🛡️", name: "10 Years Aadhaar Document Update", nameKn: "10 ವರ್ಷಗಳ ಆಧಾರ್ ದಾಖಲೆ ಅಪ್‌ಡೇಟ್", desc: "Upload POI & POA documents on myAadhaar portal.", category: "Aadhaar Services", code: "aadhaar_doc_update", endpoint: "/AadhaarDocUpdate", price: 50.00, note: "", active: true },
+
+      // VERIFICATION & SEARCH SERVICES CATALOG
+      { id: "cat-1", isSpecial: false, icon: "🔗", name: "Aadhaar Pan Link Check", nameKn: "ಆಧಾರ್ ಪ್ಯಾನ್ ಲಿಂಕ್ ಪರಿಶೀಲನೆ", desc: "Verify Aadhaar-PAN linking status.", category: "PAN & Aadhaar", code: "aadhar_pan_link", endpoint: "/AadharPanLinkCheck", price: 10.00, note: "", active: true },
+      { id: "cat-2", isSpecial: false, icon: "🪪", name: "PAN Card Full Details", nameKn: "ಪ್ಯಾನ್ ಕಾರ್ಡ್ ಪೂರ್ಣ ವಿವರ", desc: "Fetch PAN verification template.", category: "PAN & Aadhaar", code: "pan_details", endpoint: "/PanDetails", price: 15.00, note: "", active: true },
+      { id: "cat-3", isSpecial: false, icon: "👤", name: "Advance Pan To Aadhaar Details", nameKn: "ಪ್ಯಾನ್‌ನಿಂದ ಆಧಾರ್ ವಿವರ", desc: "Authorized PAN-Aadhaar verification.", category: "PAN & Aadhaar", code: "adv_pan_aadhaar", endpoint: "/AdvancePanToAadhardetails", price: 25.00, note: "", active: true },
+      { id: "cat-4", isSpecial: false, icon: "📱", name: "Mobile Number to Pan Check", nameKn: "ಮೊಬೈಲ್‌ನಿಂದ ಪ್ಯಾನ್ ಪರಿಶೀಲನೆ", desc: "Check PAN linkage via mobile.", category: "PAN & Aadhaar", code: "mob_to_pan", endpoint: "/MobileToPan", price: 20.00, note: "", active: true },
+      { id: "cat-5", isSpecial: false, icon: "🏛️", name: "PAN to Bank Account Linkage", nameKn: "ಪ್ಯಾನ್ ಬ್ಯಾಂಕ್ ಖಾತೆ ಲಿಂಕ್", desc: "Verify bank linkage status.", category: "PAN & Aadhaar", code: "pan_to_bank", endpoint: "/PanToAccountLinkage", price: 20.00, note: "", active: true },
+      { id: "cat-6", isSpecial: false, icon: "🕒", name: "RC Owner History", nameKn: "ವಾಹನ RC ಮಾಲೀಕರ ಇತಿಹಾಸ", desc: "Check vehicle ownership history.", category: "Vehicle & RC", code: "rc_owner_hist", endpoint: "/RcOwnerHistory", price: 25.00, note: "", active: true },
+      { id: "cat-7", isSpecial: false, icon: "🚘", name: "Mobile To RC Finder", nameKn: "ಮೊಬೈಲ್‌ನಿಂದ RC ಹುಡುಕಾಟ", desc: "Find RC linked to mobile.", category: "Vehicle & RC", code: "mob_to_rc", endpoint: "/MobileToRC", price: 25.00, note: "", active: true },
+      { id: "cat-8", isSpecial: false, icon: "📲", name: "RC To Mobile Number", nameKn: "RC ನಿಂದ ಮೊಬೈಲ್ ನಂಬರ್", desc: "Verify registered mobile on RC.", category: "Vehicle & RC", code: "rc_to_mob", endpoint: "/RcToMobileNumber", price: 20.00, note: "", active: true },
+      { id: "cat-9", isSpecial: false, icon: "⚙️", name: "Chassis Engine To RC", nameKn: "ಚಾಸಿಸ್ ಎಂಜಿನ್‌ನಿಂದ RC", desc: "Fetch RC details via chassis.", category: "Vehicle & RC", code: "chassis_to_rc", endpoint: "/ChassisEngineToRC", price: 25.00, note: "", active: true },
+      { id: "cat-10", isSpecial: false, icon: "🚙", name: "Chassis Engine To RC Full Details", nameKn: "ಚಾಸಿಸ್ RC ಪೂರ್ಣ ವಿವರ", desc: "Complete vehicle spec sheet.", category: "Vehicle & RC", code: "chassis_rc_full", endpoint: "/ChassisToRCDetails", price: 35.00, note: "", active: true },
+      { id: "cat-11", isSpecial: false, icon: "💵", name: "Mobile To Bank Account", nameKn: "ಮೊಬೈಲ್‌ನಿಂದ ಬ್ಯಾಂಕ್ ಖಾತೆ", desc: "Verify primary bank account.", category: "Bank & UPI", code: "mob_to_bank", endpoint: "/MobileToAccount", price: 25.00, note: "", active: true },
+      { id: "cat-12", isSpecial: false, icon: "🏦", name: "Mobile To IFSC and Account Details", nameKn: "ಮೊಬೈಲ್‌ನಿಂದ IFSC ಮತ್ತು ಖಾತೆ", desc: "Verify IFSC & branch info.", category: "Bank & UPI", code: "mob_to_ifsc", endpoint: "/MobileToIfscAndAccountDetails", price: 25.00, note: "", active: true },
+      { id: "cat-13", isSpecial: false, icon: "📲", name: "Mobile Number To UPI VPA", nameKn: "ಮೊಬೈಲ್‌ನಿಂದ UPI ID", desc: "Verify UPI VPA handle.", category: "Bank & UPI", code: "mob_to_upi", endpoint: "/MobileNoToVPA", price: 10.00, note: "", active: true },
+      { id: "cat-14", isSpecial: false, icon: "👤", name: "Find UPI and Name by MobileNo", nameKn: "UPI ಮತ್ತು ಹೆಸರು ಪರಿಶೀಲನೆ", desc: "Verify registered UPI name.", category: "Bank & UPI", code: "find_upi_name", endpoint: "/FindUpiAndNameByMobileNo", price: 15.00, note: "", active: true },
+      { id: "cat-15", isSpecial: false, icon: "💼", name: "UAN Number by Email / Mobile", nameKn: "EPFO UAN ವಿವರ", desc: "EPFO UAN verification & passbook.", category: "Business & Welfare", code: "uan_lookup", endpoint: "/UANNumberByEmail", price: 20.00, note: "", active: true },
+      { id: "cat-16", isSpecial: false, icon: "🏅", name: "Udyog Aadhaar (MSME) Details", nameKn: "ಉದ್ಯೋಗ್ ಆಧಾರ್ MSME", desc: "MSME certificate lookup & print.", category: "Business & Welfare", code: "udyog_msme", endpoint: "/UdyogAadhaar", price: 30.00, note: "", active: true },
+      { id: "cat-17", isSpecial: false, icon: "📜", name: "Nadakacheri Caste & Income Certificate", nameKn: "ಜಾತಿ ಮತ್ತು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ", desc: "Atalji Janasnehi Kendra application.", category: "Nadakacheri & Revenue", code: "nadakacheri_cert", endpoint: "/NadakacheriCasteIncome", price: 60.00, note: "", active: true },
+      { id: "cat-18", isSpecial: false, icon: "🌾", name: "Karnataka Bhoomi Pahani (RTC) & Mutation", nameKn: "ಭೂಮಿ ಪಹಣಿ (RTC) ಮತ್ತು ಮ್ಯುಟೇಶನ್", desc: "Original signed RTC copy for Sira & Tumakuru lands.", category: "Nadakacheri & Revenue", code: "bhoomi_rtc", endpoint: "/BhoomiRtcPahani", price: 25.00, note: "", active: true },
+      { id: "cat-19", isSpecial: false, icon: "🚜", name: "PM-Kisan Samman Nidhi e-KYC & Status", nameKn: "ಪಿಎಂ ಕಿಸಾನ್ e-KYC ಮತ್ತು ಸ್ಟೇಟಸ್", desc: "PM-Kisan beneficiary status & land seeding check.", category: "Nadakacheri & Revenue", code: "pm_kisan", endpoint: "/PmKisanStatus", price: 30.00, note: "", active: true },
+      { id: "cat-20", isSpecial: false, icon: "🗳️", name: "Voter ID (EPIC) Download & Print", nameKn: "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ ಪ್ರಿಂಟ್", desc: "Form 6 & e-EPIC PVC card print.", category: "Voter & Ration Card", code: "voter_epic", endpoint: "/VoterEpicPrint", price: 40.00, note: "", active: true },
+      { id: "cat-21", isSpecial: false, icon: "🍚", name: "Ration Card Member Add / Print", nameKn: "ರೇಷನ್ ಕಾರ್ಡ್ ಸದಸ್ಯರ ಸೇರ್ಪಡೆ", desc: "Ahara Karnataka ration card service.", category: "Voter & Ration Card", code: "ration_card", endpoint: "/RationCardService", price: 80.00, note: "", active: true },
+      { id: "cat-22", isSpecial: false, icon: "🏠", name: "Gruhalakshmi & Anna Bhagya DBT Status", nameKn: "ಗೃಹಲಕ್ಷ್ಮಿ ಮತ್ತು ಅನ್ನಭಾಗ್ಯ ಸ್ಟೇಟಸ್", desc: "Check Karnataka guarantee scheme payment status.", category: "Voter & Ration Card", code: "gruhalakshmi_dbt", endpoint: "/GruhalakshmiStatus", price: 20.00, note: "", active: true },
+      { id: "cat-23", isSpecial: false, icon: "🏥", name: "Ayushman Bharat (ABHA) Health Card", nameKn: "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಆರೋಗ್ಯ ಕಾರ್ಡ್", desc: "Generate & print PM-JAY / ABHA PVC health card.", category: "Business & Welfare", code: "ayushman_card", endpoint: "/AyushmanHealthCard", price: 40.00, note: "", active: true },
+      { id: "cat-24", isSpecial: false, icon: "👷", name: "E-Shram & Karnataka Labour Card", nameKn: "ಇ-ಶ್ರಮ್ ಮತ್ತು ಕಾರ್ಮಿಕ ಕಾರ್ಡ್", desc: "Unorganized worker registration & PVC print.", category: "Business & Welfare", code: "eshram_labour", endpoint: "/EShramLabourCard", price: 40.00, note: "", active: true },
+      { id: "cat-25", isSpecial: false, icon: "🎓", name: "SSP / NSP Student Scholarship Apply", nameKn: "ವಿದ್ಯಾರ್ಥಿವೇತನ (SSP/NSP) ಅರ್ಜಿ", desc: "Post-matric & pre-matric scholarship online filing.", category: "Business & Welfare", code: "ssp_scholarship", endpoint: "/SspScholarship", price: 70.00, note: "", active: true },
+      { id: "cat-26", isSpecial: false, icon: "👶", name: "Birth & Death Certificate (e-Janma)", nameKn: "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರ", desc: "Official municipality / panchayat certificate print.", category: "Nadakacheri & Revenue", code: "ejanma_cert", endpoint: "/BirthDeathCert", price: 40.00, note: "", active: true },
+      { id: "cat-27", isSpecial: false, icon: "✈️", name: "Fresh Passport Seva Appointment", nameKn: "ಹೊಸ ಪಾಸ್‌ಪೋರ್ಟ್ ಅರ್ಜಿ", desc: "Online Passport application & PSK slot booking.", category: "Business & Welfare", code: "passport_seva", endpoint: "/PassportSeva", price: 150.00, note: "", active: true },
+      { id: "cat-28", isSpecial: false, icon: "📸", name: "8 Passport Photos + Bulk Color Print", nameKn: "8 ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ ಮತ್ತು ಪ್ರಿಂಟ್", desc: "Instant studio photo print & lamination.", category: "Printing & Photo Studio", code: "photo_print", endpoint: "/PhotoPrintStudio", price: 40.00, note: "", active: true }
+    ];
+
+    // =====================================================================
+    // APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // =====================================================================
+    const STORAGE_KEY = 'balli_jana_seva_v3';
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      services: DEFAULT_SERVICES,
+      users: [],
+      applications: [],
+      walletRequests: [],
+      transactions: [],
+      currentUser: null,
+      role: 'guest'
+    };
+
+    if (!appState.services || appState.services.length < 20) {
+      appState.services = DEFAULT_SERVICES;
+    }
+
+    let currentLang = 'en';
+    let currentTab = 'user-services';
+    let searchFilter = '';
+    let categoryFilter = 'All';
+    let selectedUserService = null;
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function notify(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      box.textContent = (type === 'error' ? '⚠️ ' : '✅ ') + msg;
+      box.className = `fixed bottom-20 right-5 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-2xl text-white text-sm font-bold ${type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'}`;
+      setTimeout(() => { box.classList.add('hidden'); }, 3500);
+    }
+
+    // =====================================================================
+    // UI THEME, LANGUAGE & MODAL HELPERS
+    // =====================================================================
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'kn' : 'en';
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      if (appState.role !== 'guest') renderPortalWorkspace();
+    }
+
+    function togglePassVis(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openAdminShortcut() {
+      if (appState.role === 'admin') {
+        currentTab = 'admin-pricing';
+        renderPortalWorkspace();
+        return;
+      }
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('portal-workspace').classList.add('hidden');
+      switchAuthTab('admin');
+      document.getElementById('admin-pin-box').focus();
+    }
+
+    // =====================================================================
+    // AUTHENTICATION HANDLERS
+    // =====================================================================
+    function switchAuthTab(tab) {
+      ['login', 'register', 'admin'].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).className = t === tab
+          ? 'py-2 rounded-lg bg-white text-sky-700 shadow'
+          : 'py-2 rounded-lg text-slate-600';
+      });
+      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('form-admin-login').classList.toggle('hidden', tab !== 'admin');
+    }
+
+    function handlePortalRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const mobile = document.getElementById('reg-mobile').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const village = document.getElementById('reg-village').value.trim();
+      const password = document.getElementById('reg-pass').value;
+
+      if (appState.users.some(u => u.mobile === mobile || u.email === email)) {
+        notify('Mobile or Email already registered! Please Sign In.', 'error');
+        return;
+      }
+
+      const newUser = { id: 'U-' + Date.now(), name, mobile, email, village, password, walletBalance: 0 };
+      appState.users.push(newUser);
+      appState.currentUser = newUser;
+      appState.role = 'user';
+      persistState();
+      enterPortal();
+      notify(`Welcome ${name}! Account created with ₹0 wallet.`);
+    }
+
+    function handlePortalSignIn(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('login-id').value.trim();
+      const passVal = document.getElementById('login-pass').value;
+
+      if ((idVal.toLowerCase() === 'admin' || idVal === '7975018775') && passVal === '2022') {
+        appState.role = 'admin';
+        appState.currentUser = { name: 'Center Admin', mobile: '7975018775' };
+        persistState();
+        enterPortal();
+        notify('Admin Services & Pricing Engine Unlocked!');
+        return;
+      }
+
+      const found = appState.users.find(u => u.mobile === idVal || u.email === idVal.toLowerCase());
+      if (!found) {
+        notify('Account not found! Please register first.', 'error');
+        return;
+      }
+      if (found.password !== passVal) {
+        notify('Incorrect Password! Access Denied.', 'error');
+        return;
+      }
+
+      appState.currentUser = found;
+      appState.role = 'user';
+      persistState();
+      enterPortal();
+      notify(`Signed in as ${found.name}`);
+    }
+
+    function handleAdminPinLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-box').value;
+      if (pin === '2022') {
+        appState.role = 'admin';
+        appState.currentUser = { name: 'Center Admin', mobile: '7975018775' };
+        persistState();
+        enterPortal();
+        notify('Admin Control Panel Unlocked!');
+      } else {
+        notify('Invalid Admin PIN!', 'error');
+      }
+    }
+
+    function logoutPortal() {
+      appState.role = 'guest';
+      appState.currentUser = null;
+      persistState();
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('portal-workspace').classList.add('hidden');
+      document.getElementById('header-guest-actions').classList.remove('hidden');
+      document.getElementById('header-user-actions').classList.add('hidden');
+      document.getElementById('header-user-actions').classList.remove('flex');
+      notify('Logged out successfully.');
+    }
+
+    function enterPortal() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('portal-workspace').classList.remove('hidden');
+      document.getElementById('header-guest-actions').classList.add('hidden');
+      const uAct = document.getElementById('header-user-actions');
+      uAct.classList.remove('hidden');
+      uAct.classList.add('flex');
+
+      const roleBadge = document.getElementById('role-indicator');
+      const walletPill = document.getElementById('header-wallet-pill');
+      if (appState.role === 'admin') {
+        roleBadge.textContent = '👑 ADMIN PRICING ENGINE';
+        roleBadge.className = 'px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold uppercase text-[10px]';
+        walletPill.classList.add('hidden');
+        currentTab = 'admin-pricing';
+      } else {
+        roleBadge.textContent = `👤 CITIZEN: ${appState.currentUser.name}`;
+        roleBadge.className = 'px-3 py-1 rounded-full bg-sky-600 text-white font-bold uppercase text-[10px]';
+        walletPill.classList.remove('hidden');
+        document.getElementById('hdr-wallet-amt').textContent = Number(appState.currentUser.walletBalance || 0).toFixed(2);
+        currentTab = 'user-services';
+      }
+      renderPortalWorkspace();
+    }
+
+    // =====================================================================
+    // RENDER PORTAL WORKSPACE (ADMIN ENGINE VS CITIZEN PORTAL)
+    // =====================================================================
+    function renderPortalWorkspace() {
+      const container = document.getElementById('workspace-body');
+      if (appState.role === 'admin') {
+        renderAdminWorkspace(container);
+      } else {
+        renderCitizenWorkspace(container);
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // ADMIN VIEW: SERVICES & PRICING ENGINE + APPS + WALLET
+    // ---------------------------------------------------------------------
+    function renderAdminWorkspace(container) {
+      const specialCards = appState.services.filter(s => s.isSpecial);
+      const catalogServices = appState.services.filter(s => !s.isSpecial);
+      const pendingWallets = appState.walletRequests.filter(w => w.status === 'Pending');
+
+      container.innerHTML = `
+        <!-- Admin Sub-Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="currentTab='admin-pricing';renderPortalWorkspace()" class="px-4 py-2 rounded-xl text-xs font-extrabold ${currentTab==='admin-pricing'?'brand-gradient text-white shadow':'card-surface bg-white border'}">🎛️ Services & Pricing Engine</button>
+            <button type="button" onclick="currentTab='admin-apps';renderPortalWorkspace()" class="px-4 py-2 rounded-xl text-xs font-extrabold ${currentTab==='admin-apps'?'brand-gradient text-white shadow':'card-surface bg-white border'}">📋 Citizen Forms (${appState.applications.length})</button>
+            <button type="button" onclick="currentTab='admin-wallet';renderPortalWorkspace()" class="px-4 py-2 rounded-xl text-xs font-extrabold ${currentTab==='admin-wallet'?'brand-gradient text-white shadow':'card-surface bg-white border'}">💰 Wallet Approvals (${pendingWallets.length})</button>
+          </div>
+          <button type="button" onclick="openAddServiceModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
+            <span>+ Add New Service</span>
+          </button>
+        </div>
+
+        ${currentTab === 'admin-pricing' ? `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight flex items-center gap-2">🎛️ Services & Pricing Engine</h2>
+              <p class="text-xs text-slate-500 mt-1">Toggle services ON/OFF and modify retail prices for Special Card Prints & Verification APIs</p>
+            </div>
+
+            <!-- TOP SPECIAL CARD PRINTS CONTROLLER -->
+            <div class="card-surface bg-gradient-to-br from-amber-50/60 via-white to-sky-50/40 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">👑 ⭐ SPECIAL CARD PRINTS</span>
+                  <h3 class="text-lg font-extrabold mt-2">Official Smart Card & Image-to-PDF Pricing Controller</h3>
+                  <p class="text-xs text-slate-500">Set the retail price and status for the main cards displayed at the top of the user dashboard</p>
+                </div>
+                <button type="button" onclick="saveAllBulkPrices()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow">
+                  💾 Save Prices
+                </button>
+              </div>
+
+              <div class="space-y-4">
+                ${specialCards.map(sc => `
+                  <div class="card-surface bg-white rounded-2xl border border-sky-200 p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl">${sc.icon}</div>
+                      <div class="flex items-center gap-3">
+                        <button type="button" onclick="openEditServiceModal('${sc.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">✏️ Edit</button>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                          <span class="text-xs font-bold ${sc.active ? 'text-emerald-600' : 'text-slate-400'}">${sc.active ? 'Active' : 'Off'}</span>
+                          <input type="checkbox" data-srv-active="${sc.id}" ${sc.active ? 'checked' : ''} onchange="toggleSingleService('${sc.id}', this.checked)" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 class="font-extrabold text-base">${sc.name}</h4>
+                      <p class="text-xs text-slate-500">${sc.desc}</p>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs font-bold mb-1">
+                        <span>Retail Price (₹)</span>
+                        <span class="font-mono text-slate-400">Code: ${sc.code}</span>
+                      </div>
+                      <div class="relative">
+                        <span class="absolute left-3.5 top-2.5 text-slate-400 font-bold">₹</span>
+                        <input type="number" step="0.01" data-srv-price="${sc.id}" value="${Number(sc.price).toFixed(2)}" class="input-field w-full pl-8 pr-4 py-2 rounded-xl border border-slate-200 font-extrabold text-sm" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold mb-1">Maintenance Note <span class="font-normal text-slate-400">(Optional)</span></label>
+                      <input type="text" data-srv-note="${sc.id}" value="${sc.note || ''}" placeholder="e.g. Instant PDF generation active" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+                    </div>
+                    <div class="flex justify-between items-center text-xs pt-1 border-t border-slate-100">
+                      <span class="font-mono text-slate-500">Endpoint: ${sc.endpoint}</span>
+                      <button type="button" onclick="previewTemplateModal('${sc.name}', '${sc.endpoint}')" class="text-sky-600 font-bold hover:underline">Preview ↗</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- VERIFICATION & SEARCH SERVICES CATALOG TABLE -->
+            <div class="space-y-3 pt-2">
+              <div>
+                <h3 class="text-lg font-extrabold flex items-center gap-2">📚 Aadhaar, Verification & Search Services Catalog</h3>
+                <p class="text-xs text-slate-500">Edit prices, toggle status ON/OFF, or click Edit to modify any service name, category, or endpoint</p>
+              </div>
+
+              <div class="card-surface bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="table-head bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                        <th class="p-3.5">Status</th>
+                        <th class="p-3.5">Service Name</th>
+                        <th class="p-3.5">Category</th>
+                        <th class="p-3.5">Endpoint</th>
+                        <th class="p-3.5">Retail Price (₹)</th>
+                        <th class="p-3.5">Maintenance Note</th>
+                        <th class="p-3.5 text-right">Edit / Delete</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                      ${catalogServices.map(srv => `
+                        <tr class="table-row hover:bg-slate-50/70">
+                          <td class="p-3.5">
+                            <input type="checkbox" data-srv-active="${srv.id}" ${srv.active ? 'checked' : ''} onchange="toggleSingleService('${srv.id}', this.checked)" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+                          </td>
+                          <td class="p-3.5">
+                            <div class="flex items-center gap-2.5">
+                              <span class="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center text-base shrink-0">${srv.icon || '📄'}</span>
+                              <div>
+                                <div class="font-extrabold text-sm">${srv.name}</div>
+                                <div class="text-[11px] text-emerald-600 font-semibold">${srv.nameKn || ''}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="p-3.5 font-semibold text-slate-600">${srv.category}</td>
+                          <td class="p-3.5 font-mono text-slate-500">${srv.endpoint}</td>
+                          <td class="p-3.5">
+                            <div class="flex items-center gap-1">
+                              <span class="text-slate-400 font-bold">₹</span>
+                              <input type="number" step="0.01" data-srv-price="${srv.id}" value="${Number(srv.price).toFixed(2)}" class="input-field w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 font-extrabold text-xs" />
+                            </div>
+                          </td>
+                          <td class="p-3.5">
+                            <input type="text" data-srv-note="${srv.id}" value="${srv.note || ''}" placeholder="e.g. Active" class="input-field w-32 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                          </td>
+                          <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                            <button type="button" onclick="openEditServiceModal('${srv.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-bold hover:bg-sky-100">Edit</button>
+                            <button type="button" onclick="deleteServiceItem('${srv.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100">Del</button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-2">
+                <button type="button" onclick="saveAllBulkPrices()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white font-extrabold text-sm shadow-xl flex items-center gap-2">
+                  <span>💾 Save All Service Prices & Statuses</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${currentTab === 'admin-apps' ? `
+          <div class="card-surface bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold mb-4">Submitted Citizen Service Forms</h3>
+            ${appState.applications.length === 0 ? '<p class="text-xs text-slate-500">No applications submitted yet.</p>' : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="table-head bg-slate-50 border-b text-slate-500 uppercase">
+                      <th class="p-3">App ID</th>
+                      <th class="p-3">Citizen</th>
+                      <th class="p-3">Service</th>
+                      <th class="p-3">Submitted Form Details</th>
+                      <th class="p-3">Fee</th>
+                      <th class="p-3">Status</th>
+                      <th class="p-3">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y">
+                    ${appState.applications.map(a => `
+                      <tr>
+                        <td class="p-3 font-mono font-bold text-sky-600">${a.appCode}</td>
+                        <td class="p-3 font-bold">${a.userName}<br><span class="font-normal text-slate-500">${a.mobile}</span></td>
+                        <td class="p-3 font-bold">${a.serviceName}</td>
+                        <td class="p-3 text-slate-600">${a.details || '-'} (${a.fileName || 'No file'})</td>
+                        <td class="p-3 font-extrabold text-emerald-600">₹${Number(a.feePaid).toFixed(2)}</td>
+                        <td class="p-3 font-bold">${a.status}</td>
+                        <td class="p-3 space-x-1">
+                          <button type="button" onclick="updateAppStatus('${a.id}', 'Completed')" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Complete</button>
+                          <button type="button" onclick="updateAppStatus('${a.id}', 'Rejected')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">Reject & Refund</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${currentTab === 'admin-wallet' ? `
+          <div class="card-surface bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold mb-4">Wallet Top-Up Verification Requests</h3>
+            ${appState.walletRequests.length === 0 ? '<p class="text-xs text-slate-500">No wallet requests yet.</p>' : `
+              <div class="space-y-3">
+                ${appState.walletRequests.map(w => `
+                  <div class="p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="font-extrabold text-sm">${w.userName} (${w.mobile}) — <span class="text-emerald-600">₹${Number(w.amount).toFixed(2)}</span></div>
+                      <div class="text-xs font-mono text-slate-500">UTR: ${w.utr} • ${w.date}</div>
+                    </div>
+                    <div>
+                      ${w.status === 'Pending' ? `
+                        <button type="button" onclick="approveWalletReq('${w.id}', true)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve & Credit</button>
+                        <button type="button" onclick="approveWalletReq('${w.id}', false)" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Reject</button>
+                      ` : `<span class="text-xs font-extrabold">${w.status}</span>`}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // CITIZEN VIEW: SPECIAL CARDS + SERVICE CATALOG + TAILORED FORMS
+    // ---------------------------------------------------------------------
+    function renderCitizenWorkspace(container) {
+      const user = appState.currentUser;
+      const specialCards = appState.services.filter(s => s.isSpecial);
+      const categories = ['All', ...new Set(appState.services.map(s => s.category))];
+      const filtered = appState.services.filter(s => {
+        const matchCat = categoryFilter === 'All' || s.category === categoryFilter;
+        const matchSearch = s.name.toLowerCase().includes(searchFilter.toLowerCase()) ||
+                            (s.nameKn && s.nameKn.includes(searchFilter)) ||
+                            s.category.toLowerCase().includes(searchFilter.toLowerCase());
+        return matchCat && matchSearch;
+      });
+      const myApps = appState.applications.filter(a => a.mobile === user.mobile);
+
+      container.innerHTML = `
+        <!-- Citizen Navigation Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="currentTab='user-services';renderPortalWorkspace()" class="px-4 py-2 rounded-xl text-xs font-extrabold ${currentTab==='user-services'?'brand-gradient text-white shadow':'card-surface bg-white border'}">🚀 All Services (${appState.services.length})</button>
+            <button type="button" onclick="currentTab='user-history';renderPortalWorkspace()" class="px-4 py-2 rounded-xl text-xs font-extrabold ${currentTab==='user-history'?'brand-gradient text-white shadow':'card-surface bg-white border'}">📄 My Requests (${myApps.length})</button>
+          </div>
+          <button type="button" onclick="openWalletModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
+            + Add Money (₹${Number(user.walletBalance || 0).toFixed(2)})
+          </button>
+        </div>
+
+        ${currentTab === 'user-services' ? `
+          <div class="space-y-6">
+            <!-- Top 3 Smart Card Print Suite -->
+            <div>
+              <h2 class="text-lg font-extrabold mb-3 flex items-center gap-2">👑 Official Smart Card & PDF Print Suite</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${specialCards.map(sc => `
+                  <div class="card-surface bg-white border border-sky-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl">${sc.icon}</span>
+                        <span class="text-lg font-black text-emerald-600">₹${Number(sc.price).toFixed(2)}</span>
+                      </div>
+                      <h3 class="font-extrabold text-base">${currentLang === 'kn' && sc.nameKn ? sc.nameKn : sc.name}</h3>
+                      <p class="text-xs text-slate-500 mt-1">${sc.desc}</p>
+                      ${sc.note ? `<div class="mt-2 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-semibold">ℹ️ ${sc.note}</div>` : ''}
+                    </div>
+                    <button type="button" ${!sc.active ? 'disabled' : ''} onclick="openUserApplyModal('${sc.id}')"
+                      class="mt-4 w-full py-2.5 rounded-xl font-bold text-xs shadow ${sc.active ? 'brand-gradient text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
+                      ${sc.active ? 'Open Service Form →' : 'Currently Disabled'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="card-surface bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+              <input type="text" value="${searchFilter}" oninput="searchFilter=this.value;renderPortalWorkspace()" placeholder="Search Aadhaar, PAN, RC, Bank, Nadakacheri, Pahani, Ayushman..." class="input-field flex-1 px-4 py-2.5 rounded-xl border text-sm" />
+              <select onchange="categoryFilter=this.value;renderPortalWorkspace()" class="input-field px-4 py-2.5 rounded-xl border text-sm font-bold">
+                ${categories.map(c => `<option value="${c}" ${categoryFilter===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- All Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map(srv => `
+                <div class="card-surface bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-[11px] font-bold">${srv.category}</span>
+                      <span class="text-base font-black text-emerald-600">₹${Number(srv.price).toFixed(2)}</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm">${currentLang === 'kn' && srv.nameKn ? srv.nameKn : srv.name}</h4>
+                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">${srv.endpoint}</div>
+                    ${srv.note ? `<div class="mt-2 text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">⚠️ ${srv.note}</div>` : ''}
+                  </div>
+                  <button type="button" ${!srv.active ? 'disabled' : ''} onclick="openUserApplyModal('${srv.id}')"
+                    class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold ${srv.active ? 'bg-slate-900 hover:bg-sky-700 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                    ${srv.active ? 'Fill Service Form →' : 'Disabled by Admin'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : `
+          <div class="card-surface bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold mb-4">My Service Applications & Auto-Slips</h3>
+            ${myApps.length === 0 ? '<p class="text-xs text-slate-500">You have not submitted any service forms yet.</p>' : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="table-head bg-slate-50 border-b text-slate-500 uppercase">
+                      <th class="p-3">Ref ID</th>
+                      <th class="p-3">Service</th>
+                      <th class="p-3">Submitted Info</th>
+                      <th class="p-3">Fee Paid</th>
+                      <th class="p-3">Status & Receipt</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y">
+                    ${myApps.map(a => `
+                      <tr>
+                        <td class="p-3 font-mono font-bold text-sky-600">${a.appCode}</td>
+                        <td class="p-3 font-bold">${a.serviceName}</td>
+                        <td class="p-3 text-xs text-slate-600">${a.details}</td>
+                        <td class="p-3 font-bold">₹${Number(a.feePaid).toFixed(2)}</td>
+                        <td class="p-3">
+                          <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${a.status.includes('Completed') ? 'bg-emerald-100 text-emerald-800' : a.status === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${a.status}</span>
+                            <button type="button" onclick="printApplicationById('${a.id}')" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold hover:bg-sky-700">🖨️ Print Slip</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    // =====================================================================
+    // SERVICE-SPECIFIC TAILORED FORM BUILDER (ALL 34 SERVICES)
+    // =====================================================================
+    function getServiceSpecificFormConfig(srv) {
+      const key = (srv.name + ' ' + srv.category + ' ' + srv.endpoint).toLowerCase();
+
+      // 1A. Aadhaar Address Update Form
+      if (srv.code === 'aadhaar_address' || key.includes('address update')) {
+        return {
+          title: "AADHAAR ADDRESS UPDATE ENROLMENT / UPDATE FORM (ಆಧಾರ್ ವಿಳಾಸ ತಿದ್ದುಪಡಿ)",
+          docHint: "Valid Proof of Address (Ration Card / Voter ID / Bank Passbook / Electricity Bill)",
+          html: `
+            <div class="space-y-3 text-slate-800">
+              <div>
+                <label class="block text-xs font-extrabold text-sky-800 mb-1">AADHAAR NUMBER (FOR UPDATE ONLY) *</label>
+                <input type="text" data-label="Aadhaar Number" required maxlength="14" placeholder="XXXX XXXX XXXX" class="dyn-field w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 text-sm font-mono font-bold tracking-widest" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">FULL NAME (NO TITLES / MR. / MS. - IN CAPITAL LETTERS) *</label>
+                <input type="text" data-label="Full Name" required placeholder="FULL NAME IN CAPITAL LETTERS" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-bold uppercase" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">GENDER *</label>
+                  <select data-label="Gender" required class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-bold">
+                    <option value="MALE">MALE</option>
+                    <option value="FEMALE">FEMALE</option>
+                    <option value="TRANSGENDER">TRANSGENDER</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">DATE OF BIRTH (DD/MM/YYYY) *</label>
+                  <input type="text" data-label="Date of Birth" required placeholder="DD/MM/YYYY" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">AGE (IF DOB UNKNOWN)</label>
+                  <input type="number" data-label="Age" min="1" max="120" placeholder="XX" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-mono" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">CARE OF (C/O): FATHER / MOTHER / HUSBAND NAME *</label>
+                <input type="text" data-label="Care Of (C/O)" required placeholder="FATHER / MOTHER / HUSBAND NAME" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">HOUSE NO. / BLDG. / APT. *</label>
+                  <input type="text" data-label="House/Bldg/Apt" required placeholder="HOUSE OR FLAT NUMBER" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">STREET / ROAD / LANE *</label>
+                  <input type="text" data-label="Street/Road/Lane" required placeholder="STREET OR ROAD NAME" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">LANDMARK</label>
+                  <input type="text" data-label="Landmark" placeholder="NEAREST LANDMARK" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">AREA / LOCALITY / SECTOR *</label>
+                  <input type="text" data-label="Area/Locality/Sector" required placeholder="LOCALITY OR SECTOR" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">VILLAGE / TOWN / CITY *</label>
+                  <input type="text" data-label="Village/Town/City" required value="MEKEREHALLI" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">POST OFFICE *</label>
+                  <input type="text" data-label="Post Office" required placeholder="POST OFFICE NAME" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">DISTRICT *</label>
+                  <input type="text" data-label="District" required value="TUMAKURU" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">STATE / UT *</label>
+                  <input type="text" data-label="State/UT" required value="KARNATAKA" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">PIN CODE *</label>
+                  <input type="text" data-label="PIN Code" required maxlength="6" pattern="[0-9]{6}" placeholder="572137" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-mono font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">REGISTERED MOBILE NUMBER *</label>
+                <input type="tel" data-label="Mobile Number" required maxlength="10" pattern="[0-9]{10}" placeholder="XXXXXXXXXX" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono font-bold" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 1B. General Aadhaar Services Form
+      if (key.includes('aadhaar') || key.includes('aadhar')) {
+        return {
+          title: "UIDAI Aadhaar Service Request Form (ಆಧಾರ್ ಸೇವಾ ಫಾರಂ)",
+          docHint: "Aadhaar Card Copy / EID Slip / Supporting ID Proof",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">12-Digit Aadhaar / 28-Digit EID *</label>
+                <input type="text" data-label="Aadhaar/EID No" required maxlength="28" placeholder="XXXX XXXX XXXX" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Aadhaar Service Type *</label>
+                <select data-label="Service Option" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-bold">
+                  <option>PVC Smart Card Print</option>
+                  <option>e-Aadhaar PDF Download</option>
+                  <option>Mobile Number Link Slot</option>
+                  <option>Bank NPCI DBT Seeding Check</option>
+                  <option>10-Year Document Update</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Applicant Name & Full Address</label>
+              <input type="text" data-label="Address/Remarks" placeholder="Enter Name, Village, Taluk & PIN Code" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 2. PAN Card Services Form
+      if (key.includes('pan')) {
+        return {
+          title: "NSDL / UTI e-PAN Card Service Form (ಪ್ಯಾನ್ ಕಾರ್ಡ್ ವಿವರ)",
+          docHint: "Aadhaar Card Copy + Passport Photo + Signature",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">10-Character PAN Number *</label>
+                <input type="text" data-label="PAN Number" required maxlength="10" placeholder="ABCDE1234F" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth (As per PAN) *</label>
+                <input type="date" data-label="DOB" required class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Father's Full Name *</label>
+                <input type="text" data-label="Father Name" required placeholder="Enter Father Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">12-Digit Aadhaar Number</label>
+                <input type="text" data-label="Aadhaar No" maxlength="12" placeholder="1234 5678 9012" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 3. Vehicle & RC Smart Card Form
+      if (key.includes('rc') || key.includes('chassis') || key.includes('vehicle')) {
+        return {
+          title: "Karnataka RTO Vehicle & RC Smart Card Form (ವಾಹನ RC ವಿವರ)",
+          docHint: "Old RC Copy / Insurance / Chassis Imprint",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Vehicle Registration Number *</label>
+                <input type="text" data-label="Vehicle No" required placeholder="KA06AB1234" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Chassis / Engine Number *</label>
+                <input type="text" data-label="Chassis/Engine No" required placeholder="Last 5 digits or full chassis" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Registered Owner Name & RTO Office</label>
+              <input type="text" data-label="Owner & RTO" placeholder="e.g. KA-06 Tumakuru / KA-64 Sira" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 4. Driving Licence Form
+      if (key.includes('driving') || key.includes('licence') || key.includes('license')) {
+        return {
+          title: "Parivahan Driving Licence (DL) Form (ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್ ವಿವರ)",
+          docHint: "Existing DL / LL Copy + Aadhaar + Blood Group Proof",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">DL / Application Number *</label>
+                <input type="text" data-label="DL Number" required placeholder="KA06 20200012345" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth *</label>
+                <input type="date" data-label="DOB" required class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Vehicle Class (COV)</label>
+                <select data-label="Vehicle Class" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm">
+                  <option>MCWG + LMV (Bike & Car)</option>
+                  <option>MCWG (Motor Cycle With Gear)</option>
+                  <option>LMV (Light Motor Vehicle)</option>
+                  <option>TRANS (Transport Vehicle)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Blood Group</label>
+                <input type="text" data-label="Blood Group" placeholder="e.g. O+ve, B+ve" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 5. Bank & UPI Verification Form
+      if (key.includes('bank') || key.includes('upi') || key.includes('ifsc')) {
+        return {
+          title: "Bank Account & UPI Verification Form (ಬ್ಯಾಂಕ್ ಮತ್ತು UPI ವಿವರ)",
+          docHint: "Bank Passbook Front Page / Cancelled Cheque",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bank Account Number / UPI ID *</label>
+                <input type="text" data-label="Account/UPI" required placeholder="Account No or mobile@upi" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">IFSC Code *</label>
+                <input type="text" data-label="IFSC Code" required maxlength="11" placeholder="e.g. SBIN0004321" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Bank & Branch Name</label>
+              <input type="text" data-label="Bank Name" placeholder="e.g. SBI Sira / Canara Bank Mekerahalli" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 6A. Nadakacheri Caste & Income Certificate Form
+      if (key.includes('nadakacheri') || key.includes('caste')) {
+        return {
+          title: "Nadakacheri Caste & Income Certificate Form (ಜಾತಿ ಮತ್ತು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ)",
+          docHint: "Ration Card, Applicant & Parents Aadhaar, School TC / Marks Card",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Certificate Type *</label>
+                <select data-label="Certificate Type" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-bold">
+                  <option>Caste & Income Certificate (ಜಾತಿ ಮತ್ತು ಆದಾಯ)</option>
+                  <option>Income Certificate Only (ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ)</option>
+                  <option>Residential / Domicile Certificate (ವಾಸಸ್ಥಳ)</option>
+                  <option>OBC Central Certificate</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ration Card Number *</label>
+                <input type="text" data-label="Ration Card No" required placeholder="12-digit RC Number" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Caste & Sub-Caste *</label>
+                <input type="text" data-label="Caste/Sub-Caste" required placeholder="Enter Caste & Sub-Caste" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Annual Family Income (₹) *</label>
+                <input type="number" data-label="Annual Income" required placeholder="e.g. 85000" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 6B. Bhoomi Pahani (RTC) & PM-Kisan Land Services
+      if (key.includes('rtc') || key.includes('pahani') || key.includes('kisan')) {
+        return {
+          title: "Karnataka Bhoomi RTC / Farmer Form (ಪಹಣಿ / ರೈತ ವಿವರ)",
+          docHint: "Old Pahani / Aadhaar Card / Farmer ID",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Taluk & Hobli *</label>
+                <input type="text" data-label="Taluk/Hobli" value="Sira Taluk" required class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Village Name *</label>
+                <input type="text" data-label="Village" value="Mekerahalli" required class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Survey No / Hissa *</label>
+                <input type="text" data-label="Survey No" required placeholder="e.g. 42/1" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Farmer Aadhaar / FID Number</label>
+              <input type="text" data-label="Aadhaar/FID" placeholder="12-digit Aadhaar or FID" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+            </div>
+          `
+        };
+      }
+
+      // 7. Voter ID (EPIC) Form
+      if (key.includes('voter') || key.includes('epic')) {
+        return {
+          title: "Voter ID (EPIC) Download & Print Form (ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ)",
+          docHint: "Aadhaar Card / Old Voter ID Copy",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">10-Character EPIC No *</label>
+                <input type="text" data-label="EPIC No" required maxlength="10" placeholder="e.g. XYZ1234567" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Assembly Constituency *</label>
+                <input type="text" data-label="Constituency" value="136 - Sira (Tumakuru)" required class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Father / Husband Name *</label>
+              <input type="text" data-label="Relative Name" required placeholder="Enter Relative Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm uppercase" />
+            </div>
+          `
+        };
+      }
+
+      // 8. Ration Card & Gruhalakshmi / Anna Bhagya Form
+      if (key.includes('ration') || key.includes('gruhalakshmi') || key.includes('ahara')) {
+        return {
+          title: "Ahara Ration Card & Guarantee Scheme Form (ರೇಷನ್ ಕಾರ್ಡ್ / ಗೃಹಲಕ್ಷ್ಮಿ)",
+          docHint: "Ration Card Copy & Head of Family Aadhaar",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">12-Digit Ration Card No *</label>
+                <input type="text" data-label="Ration Card No" required maxlength="12" placeholder="e.g. 240100123456" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Card Type *</label>
+                <select data-label="Card Category" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-bold">
+                  <option>PHH (BPL Priority Household)</option>
+                  <option>AAY (Antyodaya Anna Yojana)</option>
+                  <option>NPHH (APL Card)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Head of Family Name & Member Count *</label>
+              <input type="text" data-label="Family Head" required placeholder="e.g. Lakshmi Devi (4 Members)" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 9. Ayushman Bharat & E-Shram / Labour Card Form
+      if (key.includes('ayushman') || key.includes('shram') || key.includes('labour')) {
+        return {
+          title: "Ayushman Bharat / E-Shram Welfare Card Form (ಆರೋಗ್ಯ / ಕಾರ್ಮಿಕ ಕಾರ್ಡ್)",
+          docHint: "Aadhaar Card, Ration Card & Bank Passbook",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">12-Digit Aadhaar Number *</label>
+                <input type="text" data-label="Aadhaar No" required maxlength="12" placeholder="XXXX XXXX XXXX" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Occupation / Ration Card No *</label>
+                <input type="text" data-label="Occupation/RC" required placeholder="e.g. Agriculture / Mason / RC No" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nominee Name & Relation *</label>
+              <input type="text" data-label="Nominee" required placeholder="e.g. Manjunath (Son)" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 10. EPFO UAN & Udyog Aadhaar (MSME) Form
+      if (key.includes('uan') || key.includes('udyog') || key.includes('msme')) {
+        return {
+          title: "EPFO UAN / Udyog Aadhaar MSME Form (ಪಿಎಫ್ / ಉದ್ಯೋಗ್ ಆಧಾರ್)",
+          docHint: "Aadhaar, PAN & Bank Cancelled Cheque / Passbook",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">UAN / Udyam Reg. Number *</label>
+                <input type="text" data-label="UAN/Udyam No" required placeholder="12-digit UAN or UDYAM-KR-..." class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Business / Employer Name *</label>
+                <input type="text" data-label="Enterprise/Employer" required placeholder="Shop / Company Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Aadhaar & PAN Linked Mobile *</label>
+              <input type="tel" data-label="Linked Mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+            </div>
+          `
+        };
+      }
+
+      // 11. SSP / NSP Student Scholarship Form
+      if (key.includes('scholarship') || key.includes('ssp')) {
+        return {
+          title: "SSP / NSP Student Scholarship Application Form (ವಿದ್ಯಾರ್ಥಿವೇತನ ಅರ್ಜಿ)",
+          docHint: "Student Aadhaar, Caste/Income RD No, Marks Card & Bank Passbook",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Student SATS ID / Reg. No *</label>
+                <input type="text" data-label="SATS ID" required placeholder="9-digit SATS ID" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Caste & Income RD Number *</label>
+                <input type="text" data-label="RD Number" required placeholder="RD0038XXXXXXXXX" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-mono uppercase" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">College / School Name *</label>
+                <input type="text" data-label="Institution" required placeholder="School / College Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Current Course & Year *</label>
+                <input type="text" data-label="Course/Year" required placeholder="e.g. B.Sc 2nd Year / PUC" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 12. Birth / Death Certificate & Passport Seva Form
+      if (key.includes('birth') || key.includes('janma') || key.includes('passport')) {
+        return {
+          title: "Civil Registration / Passport Seva Form (ಜನನ ಪ್ರಮಾಣಪತ್ರ / ಪಾಸ್‌ಪೋರ್ಟ್)",
+          docHint: "Hospital Discharge Summary / Aadhaar / SSLC Marks Card",
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth / Event *</label>
+                <input type="date" data-label="Event Date" required class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Place of Birth / PSK Office *</label>
+                <input type="text" data-label="Place/PSK" required placeholder="e.g. Govt Hospital Sira / Tumakuru" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Father's Full Name *</label>
+                <input type="text" data-label="Father Name" required placeholder="Father Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Mother's Full Name *</label>
+                <input type="text" data-label="Mother Name" required placeholder="Mother Name" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // 13. Printing & Passport Photo Studio Form
+      return {
+        title: "Instant Digital Print & Photo Studio Order Form (ಪ್ರಿಂಟ್ ಮತ್ತು ಫೋಟೋ ಆರ್ಡರ್)",
+        docHint: "Upload Photo / PDF / Document File to Print",
+        html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Print / Photo Type *</label>
+              <select data-label="Print Format" class="dyn-field w-full px-3 py-2 rounded-xl bg-white border text-sm font-bold">
+                <option>8 Passport Size Photos (Glossy)</option>
+                <option>Color Laser Print (A4 Sheet)</option>
+                <option>PVC Smart Card + Lamination</option>
+                <option>Spiral Binding + Scan PDF</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Number of Copies *</label>
+              <input type="number" data-label="Copies" value="1" min="1" required class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Shop Pickup / Print Notes</label>
+            <input type="text" data-label="Print Notes" placeholder="e.g. Blue background photo / Urgent pickup at Mekerahalli" class="dyn-field w-full px-3.5 py-2 rounded-xl bg-white border text-sm" />
+          </div>
+        `
+      };
+    }
+
+    function printApplicationById(appId) {
+      const appObj = appState.applications.find(a => String(a.id) === String(appId));
+      if (appObj) openPrintableSlip(appObj);
+    }
+
+    function openPrintableSlip(appObj) {
+      const win = window.open('', '_blank');
+      if (!win) {
+        notify('Pop-up blocked! Please allow pop-ups to print slip.', 'error');
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>${appObj.appCode} - BALLI JANA SEVA</title>
+          <style>
+            body { font-family: 'Inter', Arial, sans-serif; padding: 28px; color: #0f172a; }
+            .box { max-width: 680px; margin: 0 auto; border: 2px solid #0284c7; border-radius: 16px; padding: 24px; }
+            .hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; }
+            .title { font-size: 20px; font-weight: 800; color: #0284c7; }
+            .sub { font-size: 11px; color: #64748b; }
+            .badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+            .row { margin: 10px 0; font-size: 13px; }
+            .details { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 1.6; }
+            .ftr { margin-top: 20px; font-size: 11px; color: #64748b; text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <div class="hdr">
+              <div>
+                <div class="title">BALLI JANA SEVA | ಬಳ್ಳಿ ಜನಸೇವಾ</div>
+                <div class="sub">Mekerahalli, Sira Taluk, Tumakuru District • Ph: 7975018775</div>
+              </div>
+              <div style="text-align:right">
+                <span class="badge">${appObj.status.toUpperCase()}</span>
+                <div class="sub" style="margin-top:4px;">Ref: <b>${appObj.appCode}</b></div>
+              </div>
+            </div>
+            <div class="row"><b>Service:</b> ${appObj.serviceName} (${appObj.endpoint})</div>
+            <div class="row"><b>Applicant Name:</b> ${appObj.userName} &nbsp;|&nbsp; <b>Mobile:</b> ${appObj.mobile}</div>
+            <div class="row"><b>Date:</b> ${appObj.date} &nbsp;|&nbsp; <b>Fee Paid:</b> ₹${Number(appObj.feePaid).toFixed(2)}</div>
+            <div class="row"><b>Submitted Form Data:</b></div>
+            <div class="details">${appObj.details || 'Standard Request'}</div>
+            <div class="ftr">Authorized Auto-Generated Service Slip • BALLI JANA SEVA Portal</div>
+          </div>
+          <script>window.onload = function(){ window.print(); }<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    // =====================================================================
+    // ADMIN ACTIONS: ADD / EDIT / DELETE / BULK SAVE SERVICES
+    // =====================================================================
+    function openAddServiceModal() {
+      document.getElementById('srv-modal-title').textContent = 'Add New Service';
+      document.getElementById('edit-srv-id').value = '';
+      document.getElementById('edit-srv-name').value = '';
+      document.getElementById('edit-srv-nameKn').value = '';
+      document.getElementById('edit-srv-cat').value = 'Aadhaar Services';
+      document.getElementById('edit-srv-endpoint').value = '/CustomService';
+      document.getElementById('edit-srv-price').value = '25.00';
+      document.getElementById('edit-srv-note').value = '';
+      document.getElementById('edit-srv-active').checked = true;
+      openModal('modal-service-editor');
+    }
+
+    function openEditServiceModal(id) {
+      const srv = appState.services.find(s => s.id === id);
+      if (!srv) return;
+      document.getElementById('srv-modal-title').textContent = 'Edit Service Details';
+      document.getElementById('edit-srv-id').value = srv.id;
+      document.getElementById('edit-srv-name').value = srv.name;
+      document.getElementById('edit-srv-nameKn').value = srv.nameKn || '';
+      document.getElementById('edit-srv-cat').value = srv.category;
+      document.getElementById('edit-srv-endpoint').value = srv.endpoint;
+      document.getElementById('edit-srv-price').value = Number(srv.price).toFixed(2);
+      document.getElementById('edit-srv-note').value = srv.note || '';
+      document.getElementById('edit-srv-active').checked = srv.active;
+      openModal('modal-service-editor');
+    }
+
+    function saveServiceForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-srv-id').value;
+      const payload = {
+        name: document.getElementById('edit-srv-name').value.trim(),
+        nameKn: document.getElementById('edit-srv-nameKn').value.trim(),
+        category: document.getElementById('edit-srv-cat').value,
+        endpoint: document.getElementById('edit-srv-endpoint').value.trim(),
+        price: parseFloat(document.getElementById('edit-srv-price').value) || 0,
+        note: document.getElementById('edit-srv-note').value.trim(),
+        active: document.getElementById('edit-srv-active').checked
+      };
+
+      if (id) {
+        const idx = appState.services.findIndex(s => s.id === id);
+        if (idx > -1) appState.services[idx] = { ...appState.services[idx], ...payload };
+        notify('Service updated successfully!');
+      } else {
+        appState.services.push({
+          id: 'srv-' + Date.now(),
+          isSpecial: payload.category === 'Special Card Prints',
+          icon: payload.category === 'Aadhaar Services' ? '🆔' : '✨',
+          desc: 'Authorized digital verification & document service.',
+          code: payload.name.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 18),
+          ...payload
+        });
+        notify('New service added to portal!');
+      }
+
+      persistState();
+      closeModal('modal-service-editor');
+      renderPortalWorkspace();
+    }
+
+    function toggleSingleService(id, isChecked) {
+      const srv = appState.services.find(s => s.id === id);
+      if (srv) {
+        srv.active = isChecked;
+        persistState();
+        notify(`${srv.name} is now ${isChecked ? 'ACTIVE' : 'OFF'}`);
+      }
+    }
+
+    function saveAllBulkPrices() {
+      appState.services.forEach(srv => {
+        const priceInp = document.querySelector(`[data-srv-price="${srv.id}"]`);
+        const noteInp = document.querySelector(`[data-srv-note="${srv.id}"]`);
+        const activeInp = document.querySelector(`[data-srv-active="${srv.id}"]`);
+        if (priceInp) srv.price = parseFloat(priceInp.value) || 0;
+        if (noteInp) srv.note = noteInp.value.trim();
+        if (activeInp) srv.active = activeInp.checked;
+      });
+      persistState();
+      renderPortalWorkspace();
+      notify('All Service Prices & Statuses Saved!');
+    }
+
+    function deleteServiceItem(id) {
+      appState.services = appState.services.filter(s => s.id !== id);
+      persistState();
+      renderPortalWorkspace();
+      notify('Service removed from catalog.');
+    }
+
+    function previewTemplateModal(name, endpoint) {
+      notify(`Template Preview Ready: ${name} (${endpoint})`);
+    }
+
+    // =====================================================================
+    // CITIZEN SERVICE APPLICATION & AUTO-AMOUNT WALLET HANDLERS
+    // =====================================================================
+    function openUserApplyModal(id) {
+      const srv = appState.services.find(s => s.id === id);
+      if (!srv) return;
+      selectedUserService = srv;
+      const formConfig = getServiceSpecificFormConfig(srv);
+
+      document.getElementById('u-apply-cat').textContent = srv.category;
+      document.getElementById('u-apply-title').textContent = srv.name;
+      document.getElementById('u-apply-subtitle').textContent = formConfig.title;
+      document.getElementById('u-doc-hint').textContent = formConfig.docHint;
+      document.getElementById('u-dynamic-form-fields').innerHTML = formConfig.html;
+
+      document.getElementById('u-apply-applicant').value = appState.currentUser.name;
+      document.getElementById('u-apply-mobile').value = appState.currentUser.mobile;
+      document.getElementById('u-apply-price').textContent = Number(srv.price).toFixed(2);
+      document.getElementById('u-apply-wallet').textContent = '₹' + Number(appState.currentUser.walletBalance || 0).toFixed(2);
+      openModal('modal-user-apply');
+    }
+
+    function submitUserServiceForm(e) {
+      e.preventDefault();
+      if (!selectedUserService) return;
+      const fee = Number(selectedUserService.price);
+      const bal = Number(appState.currentUser.walletBalance || 0);
+
+      if (bal < fee) {
+        notify(`Insufficient Wallet Balance (₹${bal.toFixed(2)}). Please add ₹${(fee - bal).toFixed(2)} first.`, 'error');
+        return;
+      }
+
+      const dynInputs = document.querySelectorAll('#u-dynamic-form-fields .dyn-field');
+      const collectedDetails = Array.from(dynInputs)
+        .map(el => `${el.getAttribute('data-label')}: ${el.value.trim()}`)
+        .filter(str => !str.endsWith(':'))
+        .join(' | ');
+
+      const fileInp = document.getElementById('u-apply-file');
+      const fileName = fileInp.files[0] ? fileInp.files[0].name : 'No file';
+      const isAutoService = document.getElementById('u-auto-process')?.checked;
+      const appIdCode = `BJS-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      appState.currentUser.walletBalance = bal - fee;
+      const uRecord = appState.users.find(u => u.mobile === appState.currentUser.mobile);
+      if (uRecord) uRecord.walletBalance = appState.currentUser.walletBalance;
+
+      const newApplicationRecord = {
+        id: Date.now(),
+        appCode: appIdCode,
+        userName: document.getElementById('u-apply-applicant').value.trim(),
+        mobile: document.getElementById('u-apply-mobile').value.trim(),
+        serviceName: selectedUserService.name,
+        endpoint: selectedUserService.endpoint,
+        details: collectedDetails,
+        fileName,
+        feePaid: fee,
+        status: isAutoService ? 'Auto-Completed' : 'Pending',
+        date: new Date().toLocaleDateString('en-IN')
+      };
+
+      appState.applications.unshift(newApplicationRecord);
+
+      appState.transactions.unshift({
+        id: Date.now(),
+        mobile: appState.currentUser.mobile,
+        type: 'DEBIT',
+        amount: fee,
+        desc: `${selectedUserService.name} (${appIdCode})`,
+        date: new Date().toLocaleString('en-IN')
+      });
+
+      persistState();
+      document.getElementById('hdr-wallet-amt').textContent = appState.currentUser.walletBalance.toFixed(2);
+      closeModal('modal-user-apply');
+      currentTab = 'user-history';
+      renderPortalWorkspace();
+
+      if (isAutoService) {
+        openPrintableSlip(newApplicationRecord);
+        notify(`⚡ Auto-Service Completed (${appIdCode})! Printable Slip Ready.`);
+      } else {
+        notify(`Form ${appIdCode} Submitted! ₹${fee.toFixed(2)} deducted.`);
+      }
+    }
+
+    function updateAppStatus(appId, status) {
+      const appObj = appState.applications.find(a => String(a.id) === String(appId));
+      if (!appObj) return;
+      if (status === 'Rejected' && appObj.status !== 'Rejected') {
+        const u = appState.users.find(x => x.mobile === appObj.mobile);
+        if (u) u.walletBalance = Number(u.walletBalance || 0) + Number(appObj.feePaid);
+      }
+      appObj.status = status;
+      persistState();
+      renderPortalWorkspace();
+      notify(`Application ${appObj.appCode} marked as ${status}`);
+    }
+
+    // =====================================================================
+    // WALLET AUTO-AMOUNT QR & ADMIN APPROVAL HANDLERS
+    // =====================================================================
+    function openWalletModal() {
+      updateAutoQr();
+      openModal('modal-wallet');
+    }
+
+    function setWalletPreset(val) {
+      document.getElementById('w-amount').value = val;
+      updateAutoQr();
+    }
+
+    function updateAutoQr() {
+      const amt = parseFloat(document.getElementById('w-amount').value) || 0;
+      document.getElementById('qr-amt-label').textContent = amt.toFixed(2);
+      const upiUri = `upi://pay?pa=7975018775@ybl&pn=BALLI%20JANA%20SEVA&am=${amt.toFixed(2)}&cu=INR&tn=BalliJanaSevaWallet`;
+      document.getElementById('dynamic-upi-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}`;
+      document.getElementById('upi-direct-link').href = upiUri;
+    }
+
+    function copyUpiNumber() {
+      navigator.clipboard?.writeText('7975018775');
+      notify('PhonePe Number 7975018775 copied!');
+    }
+
+    function submitWalletRequest(e) {
+      e.preventDefault();
+      const amt = parseFloat(document.getElementById('w-amount').value) || 0;
+      const utr = document.getElementById('w-utr').value.trim();
+      if (amt <= 0 || !utr) {
+        notify('Enter valid amount and UTR reference!', 'error');
+        return;
+      }
+      appState.walletRequests.unshift({
+        id: 'W-' + Date.now(),
+        userName: appState.currentUser.name,
+        mobile: appState.currentUser.mobile,
+        amount: amt,
+        utr,
+        status: 'Pending',
+        date: new Date().toLocaleString('en-IN')
+      });
+      persistState();
+      closeModal('modal-wallet');
+      notify(`₹${amt.toFixed(2)} Top-Up Request sent to Admin!`);
+    }
+
+    function approveWalletReq(reqId, isApproved) {
+      const req = appState.walletRequests.find(w => w.id === reqId);
+      if (!req || req.status !== 'Pending') return;
+      req.status = isApproved ? 'Approved' : 'Rejected';
+      if (isApproved) {
+        const u = appState.users.find(x => x.mobile === req.mobile);
+        if (u) u.walletBalance = Number(u.walletBalance || 0) + Number(req.amount);
+        if (appState.currentUser && appState.currentUser.mobile === req.mobile) {
+          appState.currentUser.walletBalance = u.walletBalance;
+          document.getElementById('hdr-wallet-amt').textContent = u.walletBalance.toFixed(2);
+        }
+      }
+      persistState();
+      renderPortalWorkspace();
+      notify(`Wallet request ${req.status}!`);
+    }
+
+    // Boot existing session if already logged in
+    window.addEventListener('DOMContentLoaded', () => {
+      if (appState.role !== 'guest' && appState.currentUser) {
+        enterPortal();
+      }
+    });
+  </script>
+</body>
+</html>
